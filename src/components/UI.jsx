@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef } from 'react';
 import { X, AlertCircle, LoaderCircle } from 'lucide-react';
+import { publicAsset } from '../hosting.js';
 
 export function SectionLabel({ number, children, suffix }) { return <div className="section-label"><span>{number} / {children}</span><i />{suffix && <span>{suffix}</span>}</div>; }
 export function ErrorMessage({ children }) { return children ? <p className="error-message" role="alert"><AlertCircle size={16} /><span>{children}</span></p> : null; }
@@ -13,5 +14,5 @@ export function Modal({ children, title, onClose, wide = false, eyebrow = '153 /
 export function Image({ src, alt, className = '', ...props }) {
   const ref = useRef(null);
   useEffect(() => { if (ref.current) { ref.current.dataset.fallback = ''; } }, [src]);
-  return <img ref={ref} className={className} src={src || '/assets/153-logo.png'} alt={alt} onError={e => { if (e.currentTarget.dataset.fallback) return; e.currentTarget.dataset.fallback = 'true'; e.currentTarget.src = '/assets/153-logo.png'; }} {...props} />;
+  return <img ref={ref} className={className} src={src || publicAsset('assets/153-logo.png')} alt={alt} onError={e => { if (e.currentTarget.dataset.fallback) return; e.currentTarget.dataset.fallback = 'true'; e.currentTarget.src = publicAsset('assets/153-logo.png'); }} {...props} />;
 }

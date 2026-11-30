@@ -91,6 +91,7 @@ function SystemIdentity({ guide, appearance }) {
 }
 
 function Guide({ guide, guideKey, isBora }) {
+  const location = useLocation();
   const { content } = useContent();
   const hasVideos = content.videos.some(item => item.system === 'all' || item.system === guideKey);
   const appearance = systemAppearance[guideKey];
@@ -103,7 +104,7 @@ function Guide({ guide, guideKey, isBora }) {
         <p className="eyebrow"><span className="system-category">{appearance.label}</span> CENTRAL DE TUTORIAIS</p>
         <h1>{guide.title}<br /><em>{isBora ? 'Explore sua cidade.' : 'Seu próximo passo.'}</em></h1>
         <p className="system-summary">{isBora ? 'Encontre empresas, serviços e profissionais locais. Aprenda a explorar o BoraAqui! e conecte-se com quem está perto.' : guide.summary}</p>
-        <div className="hero-actions"><a className="button primary" href="#tutorial"><BookOpen size={18} /> Começar o tutorial</a><a className="button secondary" href={guide.access || wa(`Olá! Quero conhecer o sistema ${guide.title}.`)} target="_blank" rel="noreferrer">{guide.access ? 'Acessar sistema' : 'Falar com a equipe'}<ExternalLink size={16} /></a></div>
+        <div className="hero-actions"><Link className="button primary" to={{pathname:location.pathname,search:location.search,hash:"#tutorial"}}><BookOpen size={18} /> Começar o tutorial</Link><a className="button secondary" href={guide.access || wa(`Olá! Quero conhecer o sistema ${guide.title}.`)} target="_blank" rel="noreferrer">{guide.access ? 'Acessar sistema' : 'Falar com a equipe'}<ExternalLink size={16} /></a></div>
         <p className="guide-hero-note"><CheckCircle2 size={16} />{guide.steps.length} etapas práticas<span />No seu ritmo</p>
       </div>{isBora ? <BoraDemo /> : <SystemIdentity guide={guide} appearance={appearance} />}</div>
     </div></section>

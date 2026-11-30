@@ -1,6 +1,7 @@
 """Real process restarts with a temporary SQLite database and temporary accounts."""
 import base64
 import copy
+from contextlib import closing
 import http.cookiejar
 import json
 import os
@@ -85,7 +86,7 @@ class PersistenceTests(unittest.TestCase):
     def restart(self):
         self.stop()
         # Check the actual file after the old process has exited, before reopening.
-        with sqlite3.connect(self.directory / 'catalog.sqlite3') as conn:
+        with closing(sqlite3.connect(self.directory / 'catalog.sqlite3')) as conn:
             self.assertEqual(conn.execute('PRAGMA integrity_check').fetchone()[0], 'ok')
         self.start()
 

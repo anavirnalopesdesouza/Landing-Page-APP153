@@ -14,7 +14,9 @@
     "test:responsive": "node scripts/check-responsive-browser.mjs",
     "test:map": "node scripts/check-map-browser.mjs",
     "test:content": "node scripts/check-content-browser.mjs",
-    "package:delivery": "npm run build && python scripts/package-delivery.py"
+    "package:delivery": "npm run build && python scripts/package-delivery.py",
+    "build:pages": "node scripts/build-pages.mjs",
+    "test:pages": "npm run build:pages && playwright test -c playwright.pages.config.js"
   },
   "dependencies": {
     "leaflet": "1.9.4",
@@ -24,6 +26,7 @@
     "react-router-dom": "7.18.5"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.0",
     "@vitejs/plugin-react": "6.3.0",
     "vite": "8.3.8"
   }

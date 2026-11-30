@@ -4,6 +4,9 @@ __pycache__/
 node_modules/
 .npm-cache/
 dist/
+dist-pages/
+test-results/
+playwright-report/
 artifacts/responsive/
 artifacts/*.zip
 artifacts/*.sha256

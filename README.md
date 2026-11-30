@@ -1,6 +1,34 @@
 # 153.app — React + catálogo compartilhado
 
+[Abrir o site publicado](https://anavirnalopesdesouza.github.io/Landing-Page-APP153/)
+
 Landing page, catálogo de equipamentos, guias de sistemas e painel administrativo em **React**, compilados com **Vite**. A API Python e o SQLite preservam os equipamentos, fotos e acessos existentes.
+
+## Ver online pelo GitHub
+
+A versão pública está no **GitHub Pages**, sem precisar instalar programas ou abrir `localhost`:
+
+- [Página inicial](https://anavirnalopesdesouza.github.io/Landing-Page-APP153/)
+- [Catálogo de equipamentos](https://anavirnalopesdesouza.github.io/Landing-Page-APP153/#/equipamentos)
+- [Guias dos sistemas](https://anavirnalopesdesouza.github.io/Landing-Page-APP153/#/sistemas)
+
+Essa versão apresenta os 13 equipamentos publicados do catálogo inicial, busca, filtros, detalhes, contatos, mapa e guias interativos. O progresso dos guias fica neste navegador. Fotos de produtos e limites do mapa dependem dos serviços externos originais; se uma foto estiver indisponível, o logo aparece como alternativa.
+
+O Pages usa os textos de `site-content-defaults.json` e os produtos publicados em `catalogo-inicial.json`. Alterações feitas no painel de uma instalação privada não são sincronizadas com o Pages. Para mudar essa vitrine, atualize os arquivos públicos do repositório e envie as alterações à branch `main`.
+
+**O painel administrativo não funciona no Pages.** Login, edição, cadastro da equipe e uploads continuam disponíveis na instalação com servidor Python, descrita abaixo. A rota pública de administração explica essa diferença e permite voltar ao catálogo. Nenhum banco, conta, senha ou upload privado foi incluído na publicação.
+
+O workflow `.github/workflows/pages.yml` executa os testes e publica automaticamente a `main`. No GitHub, abra **Settings → Pages → Visit site** para visitar. A fonte de publicação deve ficar em **GitHub Actions**. A navegação usa `#/` para permitir abrir links e recarregar qualquer página sem depender de um servidor de rotas.
+
+Para testar a versão pública localmente:
+
+```sh
+npm ci
+npm run build:pages
+node scripts/preview-pages.mjs
+```
+
+Abra http://127.0.0.1:4175/Landing-Page-APP153/. Para executar os testes de navegação em Chrome: `npm run test:pages` (instale antes com `npx playwright install chrome`). O build público fica em `dist-pages/`, separado de `dist/`, usado pela instalação normal. As variáveis públicas `VITE_GITHUB_PAGES=true` e `VITE_BASE_PATH` são configuradas pelo build; não coloque credenciais nelas.
 
 ## Como abrir normalmente
 
@@ -135,7 +163,7 @@ O mapa permite arrastar com mouse ou toque e aproximar/afastar com roda do mouse
 
 ## Hospedagem
 
-A execução atual é **local**, vinculada a 127.0.0.1. Para acessar pela internet, publique frontend e API no mesmo domínio com HTTPS e armazenamento persistente para banco e fotos. A API Python não roda em uma hospedagem apenas de arquivos estáticos.
+A instalação com API Python é **local**, vinculada a 127.0.0.1. A vitrine pública no GitHub Pages funciona separadamente, conforme explicado acima. Para disponibilizar também administração e dados centralizados pela internet, publique frontend e API no mesmo domínio com HTTPS e armazenamento persistente para banco e fotos. A API Python não roda em uma hospedagem apenas de arquivos estáticos.
 
 O servidor HTTP da biblioteca padrão é para desenvolvimento local. Estas alterações **não tornam essa hospedagem pronta para produção**. Publicar exige uma camada de serviço/reverse proxy revisada, HTTPS, limites de conexões/requisições/corpos, timeout, proteção de acesso ao servidor e banco, backups testados e monitoramento. Não exponha diretamente a porta Python à internet. Autenticação de dois fatores ainda não está implementada; para operação pública, priorize uma camada de identidade com MFA/passkeys ou implemente esse recurso antes da liberação.
 
@@ -145,7 +173,7 @@ As respostas incluem CSP (scripts apenas da própria origem), proteção contra 
 
 ## Entrega para a empresa — revisão de 30/11/2026
 
-Esta entrega é para instalação e homologação local. A empresa ainda não definiu hospedagem e domínio; a publicação na internet e a entrega real de e-mails não foram realizadas. A configuração necessária está em Hospedagem e em `.env.example`.
+Esta entrega inclui a vitrine no GitHub Pages e a instalação com API para homologação local. A empresa ainda não definiu hospedagem e domínio para a API e o painel; a publicação desses serviços e a entrega real de e-mails não foram realizadas. A configuração necessária está em Hospedagem e em `.env.example`.
 
 Foram corrigidos os metadados em português, o título dos detalhes públicos de equipamentos, a consistência do guia BoraAqui, o tratamento de âncoras inválidas e respostas inválidas da API, além do contraste de textos do painel. A API rejeita origens malformadas, uploads com enquadramento HTTP ambíguo ou incompleto e características de produtos inválidas. Novas senhas exigem pelo menos 12 caracteres; o login de contas existentes continua funcionando.
 

@@ -1,9 +1,18 @@
+import { pagesPreview } from './hosting.js';
+
 export const defaultCategories = { computadores: 'Computadores', leitores: 'Leitores', monitores: 'Monitores', impressoras: 'Impressoras', suprimentos: 'Suprimentos' };
 export const availability = { consultar: 'Consulte a disponibilidade', disponivel: 'Disponível · confirme com a equipe', sob_encomenda: 'Sob encomenda', indisponivel: 'Indisponível no momento' };
 export const wa = (message = 'Olá! Gostaria de conhecer as soluções 153 para o meu negócio.') => `https://wa.me/5585992584077?text=${encodeURIComponent(message)}`;
 export const normalize = value => value.toLocaleLowerCase('pt-BR').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 export class ApiError extends Error { constructor(message, status) { super(message); this.status = status; } }
 export async function api(path, { method = 'GET', data, signal } = {}) {
+  if (pagesPreview) {
+    signal?.throwIfAborted();
+    if (method !== 'GET') throw new ApiError('Esta versão é uma prévia pública, sem alterações no servidor.', 405);
+    const { pagesApi } = await import('./pagesApi.js');
+    signal?.throwIfAborted();
+    return structuredClone(pagesApi(path));
+  }
   const options = { method, signal, credentials: 'same-origin', cache: 'no-store', headers: { 'X-Catalog-Request': '1' } };
   if (data instanceof File) { options.body = data; options.headers['Content-Type'] = data.type || 'application/octet-stream'; }
   else if (data !== undefined) { options.body = JSON.stringify(data); options.headers['Content-Type'] = 'application/json'; }
